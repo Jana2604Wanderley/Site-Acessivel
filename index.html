@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Closet Virtual</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1 class="font-destaque">Closet Virtual</h1>
+        </div>
+        <nav class="menu">
+            <ul>
+                <li><a href="#">Catálogo</a></li>
+                <li><a href="#">Novidades</a></li>
+                <li><a href="#">Contato</a></li>
+                <li class="acessibilidade">
+                    <span id="diminuir-fonte" class="botao-fonte">-</span>
+                    <span id="aumentar-fonte" class="botao-fonte">+</span>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="destaque">
+            <h2 class="font-destaque">Coleção de Outono</h2>
+            <p>Descubra peças únicas e confortáveis para a nova estação.</p>
+        </section>
+
+        <section class="catalogo">
+            <h2 class="font-destaque">Nosso Catálogo</h2>
+            <div class="produtos">
+                <div class="produto">
+                    <img src="https://via.placeholder.com/300x400.png?text=Blazer+Elegante" alt="Blazer cinza elegante">
+                    <h3>Blazer Elegante</h3>
+                    <p>R$ 250,00</p>
+                </div>
+                <div class="produto">
+                    <img src="https://via.placeholder.com/300x400.png?text=Vestido+Fluido" alt="Vestido longo estampado">
+                    <h3>Vestido Fluido</h3>
+                    <p>R$ 180,00</p>
+                </div>
+                <div class="produto">
+                    <img src="https://via.placeholder.com/300x400.png?text=Calça+Jogger" alt="Calça jogger confortável">
+                    <h3>Calça Jogger</h3>
+                    <p>R$ 120,00</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Closet Virtual. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        const body = document.body;
+        const aumentarFonteBtn = document.getElementById('aumentar-fonte');
+        const diminuirFonteBtn = document.getElementById('diminuir-fonte');
+
+        function mudarTamanhoFonte(incremento) {
+            const estiloComputado = window.getComputedStyle(body);
+            let tamanhoAtual = parseFloat(estiloComputado.fontSize);
+            let novoTamanho = tamanhoAtual + incremento;
+            body.style.fontSize = `${novoTamanho}px`;
+        }
+
+        aumentarFonteBtn.addEventListener('click', () => mudarTamanhoFonte(2));
+        diminuirFonteBtn.addEventListener('click', () => mudarTamanhoFonte(-2));
+    </script>
+</body>
+</html>
